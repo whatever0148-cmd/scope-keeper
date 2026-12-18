@@ -1,0 +1,139 @@
+modules:
+  rovo:agent:
+    - key: scope-keeper-agent
+      name: Scope Keeper
+      description: Splits client feedback into fixes and extras, checks each against the signed brief, counts revision rounds and drafts priced change orders.
+      icon: resource:assets;icon.svg
+      prompt: resource:assets;prompts/agent-prompt.txt
+      conversationStarters:
+        - Check the client's latest comment against the brief
+        - What is still blocking delivery on this work item?
+        - Draft change orders for the extras on this work item
+      actions:
+        - get-brief
+        - get-latest-feedback
+        - record-change-requests
+        - draft-change-order
+        - get-round-status
+      followUpPrompt: Suggest the next step that unblocks delivery, such as drafting a change order or marking fixes done.
+  action:
+    - key: get-brief
+      name: Get the agreed brief
+      function: getBriefFn
+      actionVerb: GET
+      description: Returns the signed brief, revision rounds included, price list and currency for the current Jira project.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key. Leave empty to use the current work item's project.
+    - key: get-latest-feedback
+      name: Get the latest client comment
+      function: getLatestFeedbackFn
+      actionVerb: GET
+      description: Returns the newest comment on the current work item, which usually holds the client's feedback.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Work item key such as ACME-12. Leave empty to use the open work item.
+    - key: record-change-requests
+      name: Record change requests
+      function: recordChangeRequestsFn
+      actionVerb: CREATE
+      description: Saves one revision round of client requests. Each request needs a label (in_scope, out_of_scope, unclear) and, unless unclear, an exact quote from the brief. Invented quotes are rejected and nothing is saved.
+      inputs:
+        requestsJson:
+          title: Requests JSON
+          type: string
+          required: true
+          description: 'JSON array: [{"text": "client request", "label": "in_scope|out_of_scope|unclear", "briefQuote": "exact words from the brief"}]'
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Work item key. Leave empty to use the open work item.
+    - key: draft-change-order
+      name: Draft a change order
+      function: draftChangeOrderFn
+      actionVerb: CREATE
+      description: Creates a linked Jira work item for one out-of-scope request, priced from the project price list. It is a draft for the client to approve.
+      inputs:
+        requestId:
+          title: Request id
+          type: string
+          required: true
+          description: Request id such as R2-1, from record-change-requests or get-round-status.
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Work item key. Leave empty to use the open work item.
+    - key: get-round-status
+      name: Get round and delivery status
+      function: getRoundStatusFn
+      actionVerb: GET
+      description: Returns revision rounds used vs included, every tracked request with its status and price, money caught, and whether delivery is blocked.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Work item key. Leave empty to use the open work item.
+  jira:issuePanel:
+    - key: scope-keeper-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Scope Keeper
+      icon: resource:assets;icon.svg
+  jira:projectSettingsPage:
+    - key: scope-keeper-settings
+      resource: settings
+      resolver:
+        function: resolver
+      render: native
+      title: Scope Keeper
+  jira:workflowValidator:
+    - key: scope-keeper-delivery-gate
+      name: Scope Keeper delivery gate
+      description: Blocks the transition while in-scope fixes are open or extras have no accepted change order.
+      function: validateFn
+      projectTypes:
+        - company-managed
+        - team-managed
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: getBriefFn
+      handler: index.getBrief
+    - key: getLatestFeedbackFn
+      handler: index.getLatestFeedback
+    - key: recordChangeRequestsFn
+      handler: index.recordChangeRequests
+    - key: draftChangeOrderFn
+      handler: index.draftChangeOrder
+    - key: getRoundStatusFn
+      handler: index.getRoundStatus
+    - key: validateFn
+      handler: index.validateDelivery
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: settings
+    path: src/frontend/settings.jsx
+  - key: assets
+    path: static
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+app:
+  description: Scope Keeper stops creative teams doing free work. A Rovo agent splits client feedback into fixes and extras, quotes the signed brief for each, counts revision rounds, drafts priced change orders, and a workflow validator blocks delivery until every extra is priced or dropped.
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

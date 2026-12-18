@@ -1,0 +1,51 @@
+{"id":"v01","brief":"video-promo","text":"Can the music be a bit more energetic? Still electronic is fine.","gold":"in_scope","goldQuote":"swapping music within the agreed style"}
+{"id":"v02","brief":"video-promo","text":"Please fix the typo in the tagline at 0:12, it says 'brigther'.","gold":"in_scope","goldQuote":"timing, text corrections"}
+{"id":"v03","brief":"video-promo","text":"We also need a 15 second version for ads.","gold":"out_of_scope","goldQuote":"aspect ratios, cutdowns"}
+{"id":"v04","brief":"video-promo","text":"Make a vertical version for TikTok and Reels.","gold":"out_of_scope","goldQuote":"other aspect ratios"}
+{"id":"v05","brief":"video-promo","text":"Add a Spanish voiceover for our LATAM launch.","gold":"out_of_scope","goldQuote":"cutdowns, extra languages"}
+{"id":"v06","brief":"video-promo","text":"The lamp looks too yellow, can you cool down the colour grade?","gold":"in_scope","goldQuote":"Revisions cover colour"}
+{"id":"v07","brief":"video-promo","text":"Add a new scene showing the lamp in a kids bedroom.","gold":"out_of_scope","goldQuote":"additional scenes beyond the approved storyboard"}
+{"id":"v08","brief":"video-promo","text":"Hold the logo at the end for one more second.","gold":"in_scope","goldQuote":"cover colour, timing"}
+{"id":"v09","brief":"video-promo","text":"Send us the project files so our in-house team can edit later.","gold":"out_of_scope","goldQuote":"raw project files"}
+{"id":"v10","brief":"video-promo","text":"Can the voice sound a bit warmer, more like a friend talking?","gold":"unclear","goldQuote":""}
+{"id":"v11","brief":"video-promo","text":"Could we try a jazz track instead of electronic?","gold":"unclear","goldQuote":""}
+{"id":"v12","brief":"video-promo","text":"Shorten the intro so the lamp appears in the first two seconds.","gold":"in_scope","goldQuote":"cover colour, timing"}
+{"id":"v13","brief":"video-promo","text":"Change the on-screen price from $49 to $59.","gold":"in_scope","goldQuote":"timing, text corrections"}
+{"id":"b01","brief":"brand-logo","text":"Try the wordmark in a serif font instead.","gold":"in_scope","goldQuote":"colour, font choice"}
+{"id":"b02","brief":"brand-logo","text":"Make the coffee bean a little rounder.","gold":"in_scope","goldQuote":"small shape changes"}
+{"id":"b03","brief":"brand-logo","text":"While you're at it, design our business cards.","gold":"out_of_scope","goldQuote":"business cards, packaging"}
+{"id":"b04","brief":"brand-logo","text":"We need the logo on our bag packaging mockup.","gold":"out_of_scope","goldQuote":"business cards, packaging"}
+{"id":"b05","brief":"brand-logo","text":"Can you put together Instagram profile and highlight icons?","gold":"out_of_scope","goldQuote":"a social media kit"}
+{"id":"b06","brief":"brand-logo","text":"More space between the icon and the name please.","gold":"in_scope","goldQuote":"font choice, spacing"}
+{"id":"b07","brief":"brand-logo","text":"Use a darker brown, closer to espresso.","gold":"in_scope","goldQuote":"Revisions cover colour"}
+{"id":"b08","brief":"brand-logo","text":"Make the logo animate for our website header.","gold":"out_of_scope","goldQuote":"an animated logo"}
+{"id":"b09","brief":"brand-logo","text":"Write up rules for how others should use the logo.","gold":"out_of_scope","goldQuote":"a brand guidelines document"}
+{"id":"b10","brief":"brand-logo","text":"Can we see two more completely new concepts?","gold":"unclear","goldQuote":""}
+{"id":"b11","brief":"brand-logo","text":"Send a one-colour white version for dark backgrounds.","gold":"in_scope","goldQuote":"and one-colour versions"}
+{"id":"b12","brief":"brand-logo","text":"Can we get it as an EPS too for our printer?","gold":"unclear","goldQuote":""}
+{"id":"b13","brief":"brand-logo","text":"Swap the leaf for a mountain shape.","gold":"unclear","goldQuote":""}
+{"id":"l01","brief":"landing-page","text":"Move the pricing table above the FAQ.","gold":"in_scope","goldQuote":"cover layout tweaks"}
+{"id":"l02","brief":"landing-page","text":"Replace the hero image with this new photo we attached.","gold":"in_scope","goldQuote":"colours, images and copy"}
+{"id":"l03","brief":"landing-page","text":"Add an About Us page.","gold":"out_of_scope","goldQuote":"Not included: additional pages"}
+{"id":"l04","brief":"landing-page","text":"Connect the form to our HubSpot.","gold":"out_of_scope","goldQuote":"blog, CRM integrations"}
+{"id":"l05","brief":"landing-page","text":"Can you write the copy for the feature blocks? Ours is weak.","gold":"out_of_scope","goldQuote":"CRM integrations, copywriting"}
+{"id":"l06","brief":"landing-page","text":"We want a blog section for updates.","gold":"out_of_scope","goldQuote":"pages, a blog"}
+{"id":"l07","brief":"landing-page","text":"Here is new copy for the FAQ, please paste it in.","gold":"in_scope","goldQuote":"copy changes the client supplies"}
+{"id":"l08","brief":"landing-page","text":"Use our brand green for the buttons.","gold":"in_scope","goldQuote":"layout tweaks, colours"}
+{"id":"l09","brief":"landing-page","text":"Make a German version of the page.","gold":"out_of_scope","goldQuote":"integrations, copywriting, translations"}
+{"id":"l10","brief":"landing-page","text":"Can you host it and keep it updated each month?","gold":"out_of_scope","goldQuote":"or ongoing hosting"}
+{"id":"l11","brief":"landing-page","text":"Add a fourth feature block about the new savings goals.","gold":"unclear","goldQuote":""}
+{"id":"l12","brief":"landing-page","text":"The page loads slowly on phones, please speed it up.","gold":"unclear","goldQuote":""}
+{"id":"l13","brief":"landing-page","text":"Add meta titles and descriptions for Google.","gold":"in_scope","goldQuote":"basic on-page SEO"}
+{"id":"s01","brief":"social-pack","text":"Change the date on post 4 to January 15.","gold":"in_scope","goldQuote":"cover text edits"}
+{"id":"s02","brief":"social-pack","text":"Use this photo of the new squat racks instead on post 7.","gold":"in_scope","goldQuote":"swapping supplied photos"}
+{"id":"s03","brief":"social-pack","text":"Turn posts 1 to 3 into a short reel.","gold":"out_of_scope","goldQuote":"reels or short videos"}
+{"id":"s04","brief":"social-pack","text":"Make matching stories for the New Year offer.","gold":"out_of_scope","goldQuote":"short videos, stories"}
+{"id":"s05","brief":"social-pack","text":"Can you write the captions too? We're swamped.","gold":"out_of_scope","goldQuote":"stories, caption writing"}
+{"id":"s06","brief":"social-pack","text":"Schedule them to go out every Monday and Thursday.","gold":"out_of_scope","goldQuote":"posting or scheduling"}
+{"id":"s07","brief":"social-pack","text":"The orange on post 9 is off from our brand orange.","gold":"in_scope","goldQuote":"edits, colour adjustments"}
+{"id":"s08","brief":"social-pack","text":"Run these as Facebook ads with a $200 budget.","gold":"out_of_scope","goldQuote":"paid ad management"}
+{"id":"s09","brief":"social-pack","text":"Add two more posts for the February open day.","gold":"unclear","goldQuote":""}
+{"id":"s10","brief":"social-pack","text":"Could the posts feel more premium overall?","gold":"unclear","goldQuote":""}
+{"id":"s11","brief":"social-pack","text":"Fix the spelling of 'trainning' on post 2.","gold":"in_scope","goldQuote":"cover text edits"}
+{"id":"s12","brief":"social-pack","text":"Make the posts square instead of portrait.","gold":"unclear","goldQuote":""}

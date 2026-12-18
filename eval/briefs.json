@@ -1,0 +1,30 @@
+{
+  "video-promo": {
+    "title": "Product launch promo video (synthetic)",
+    "roundsIncluded": 2,
+    "currency": "USD",
+    "priceList": "extra revision round: 40\n15 second cutdown: 30\nvertical 9:16 version: 35\nextra language voiceover: 60\nadditional scene: 45",
+    "briefText": "Deliverable: one 30 second promo video in 16:9 for the Lumo desk lamp launch. Includes script, AI-generated visuals, licensed stock music in an upbeat electronic style, on-screen text in English and one English voiceover. Two revision rounds are included. Revisions cover colour, timing, text corrections and swapping music within the agreed style. Not included: other aspect ratios, cutdowns, extra languages, additional scenes beyond the approved storyboard, or raw project files."
+  },
+  "brand-logo": {
+    "title": "Logo and brand mark (synthetic)",
+    "roundsIncluded": 3,
+    "currency": "USD",
+    "priceList": "extra revision round: 25\nbusiness card design: 40\nsocial media kit: 60\nbrand guidelines document: 120\nanimated logo: 80",
+    "briefText": "Deliverable: a primary logo for Fernhill Coffee Roasters, delivered as SVG, PNG and PDF, in full colour and one-colour versions. Includes three initial concepts and three revision rounds on the chosen concept. Revisions cover colour, font choice, spacing and small shape changes. Not included: business cards, packaging, a social media kit, a brand guidelines document or an animated logo."
+  },
+  "landing-page": {
+    "title": "Landing page design and build (synthetic)",
+    "roundsIncluded": 2,
+    "currency": "USD",
+    "priceList": "extra revision round: 50\nadditional page: 150\nblog setup: 200\ncontact form integration with CRM: 90\nextra language version: 180",
+    "briefText": "Deliverable: one responsive landing page for the Orbit budgeting app, with a hero section, three feature blocks, pricing table, FAQ and footer. Built in Webflow with copy supplied by the client. Includes a simple contact form that sends email, basic on-page SEO and two revision rounds. Revisions cover layout tweaks, colours, images and copy changes the client supplies. Not included: additional pages, a blog, CRM integrations, copywriting, translations or ongoing hosting."
+  },
+  "social-pack": {
+    "title": "Monthly social content pack (synthetic)",
+    "roundsIncluded": 1,
+    "currency": "USD",
+    "priceList": "extra revision round: 20\nextra post: 15\nreel or short video: 45\ncaption writing: 10\nstory set: 25",
+    "briefText": "Deliverable: twelve static Instagram feed posts for Pinewood Gym for January, designed in the gym's existing brand colours and fonts, with captions supplied by the client. One revision round is included. Revisions cover text edits, colour adjustments and swapping supplied photos. Not included: reels or short videos, stories, caption writing, posting or scheduling, or paid ad management."
+  }
+}
