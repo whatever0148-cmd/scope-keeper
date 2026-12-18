@@ -18,7 +18,9 @@ Creative work runs on revision rounds, and client feedback mixes real fixes with
 Forge with a `rovo:agent` and five `action` modules (get-brief, get-latest-feedback, record-change-requests, draft-change-order, get-round-status), a UI Kit `jira:issuePanel`, a `jira:projectSettingsPage`, a `jira:workflowValidator` and Forge KVS. The model does the reading. Plain code checks every quote against the brief and decides rounds, prices and the gate, so the numbers can't be made up. Jira-only, no outside calls.
 
 ## Proof
-51 synthetic client requests across 4 briefs, with gold labels written alongside each brief. Keyword matching reaches 43% accuracy and can back no label with a quote from the brief. [Add the model row from `npm run eval -- --llm`.] Unit tests cover quotes, price matching, the validator, rounds and the gate.
+51 synthetic client requests across 4 briefs, with gold labels written alongside each brief. Keyword matching reaches 43% accuracy and can back no label with a quote from the brief; always guessing "out of scope" reaches 41% and raises 20 false alarms. Those are the baselines a model has to beat, and in the app every label the model gives must carry a quote that code finds in the brief. Unit tests cover quotes, price matching, the validator, rounds and the gate.
+
+<!-- Optional, only after a real run: add one sentence with the model's accuracy from `npm run eval -- --llm --openai`. Delete this note before pasting. -->
 
 ## Challenges
 - Keeping the model away from money: prices and round counts had to come only from tool results.
