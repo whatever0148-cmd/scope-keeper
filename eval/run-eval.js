@@ -1,6 +1,10 @@
 // Scope Keeper eval. Usage:
 //   node eval/run-eval.js                 -> baselines only (no network, no cost)
 //   ANTHROPIC_API_KEY=... node eval/run-eval.js --llm [--model claude-sonnet-5-5]
+//   Free: any OpenAI-compatible endpoint (an open model served on a free Kaggle
+//   GPU with vLLM, or a free-tier API):
+//   OPENAI_BASE_URL=http://localhost:8000/v1 node eval/run-eval.js --llm --openai --model Qwen/Qwen3-8B
+//   (OPENAI_API_KEY is sent only if set.)
 // The LLM mode sends each brief and its feedback to the model with the same
 // procedure the Rovo agent follows, then grades labels and checks every quote
 // against the brief with the app's own validator.
@@ -36,10 +40,35 @@ const path = require('path');
     return { id: c.id, label, briefQuote: '' };
   });
 
-  // ---- LLM run (costs money, only with --llm and a key) ------------------
-  async function llm(model) {
+  // ---- LLM run (only with --llm; free with --openai on a self-hosted open model) --
+  async function callModel(model, sys, user) {
+    if (want('--openai')) {
+      const base = (process.env.OPENAI_BASE_URL || '').replace(/\/$/, '');
+      if (!base) throw new Error('Set OPENAI_BASE_URL to use --openai.');
+      const headers = { 'content-type': 'application/json' };
+      if (process.env.OPENAI_API_KEY) headers.authorization = `Bearer ${process.env.OPENAI_API_KEY}`;
+      const res = await fetch(`${base}/chat/completions`, {
+        method: 'POST', headers,
+        body: JSON.stringify({ model, temperature: 0, max_tokens: 4000,
+          messages: [{ role: 'system', content: sys }, { role: 'user', content: user }] })
+      });
+      if (!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`);
+      const body = await res.json();
+      return (body.choices[0].message.content || '').replace(/<think>[\s\S]*?<\/think>/g, '');
+    }
     const key = process.env.ANTHROPIC_API_KEY;
-    if (!key) throw new Error('Set ANTHROPIC_API_KEY to run --llm. Baselines need no key.');
+    if (!key) throw new Error('Set ANTHROPIC_API_KEY, or use --openai with OPENAI_BASE_URL. Baselines need no key.');
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model, max_tokens: 4000, system: sys, messages: [{ role: 'user', content: user }] })
+    });
+    if (!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`);
+    const body = await res.json();
+    return body.content.map(p => p.text || '').join('');
+  }
+
+  async function llm(model) {
     const sys = fs.readFileSync(path.join(__dirname, '..', 'static', 'prompts', 'agent-prompt.txt'), 'utf8');
     const out = [];
     for (const [bk, brief] of Object.entries(briefs)) {
@@ -50,14 +79,7 @@ const path = require('path');
         ...items.map((c, n) => `${n + 1}. ${c.text}`),
         '', 'You have no tools in this test. Reply with ONLY the JSON array you would pass to record-change-requests, one object per numbered line, in order.'
       ].join('\n');
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model, max_tokens: 4000, system: sys, messages: [{ role: 'user', content: user }] })
-      });
-      if (!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`);
-      const body = await res.json();
-      const txt = body.content.map(p => p.text || '').join('');
+      const txt = await callModel(model, sys, user);
       const arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1));
       items.forEach((c, n) => out.push({ id: c.id, label: (arr[n] || {}).label || 'missing', briefQuote: (arr[n] || {}).briefQuote || '' }));
     }

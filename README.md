@@ -71,7 +71,7 @@ The eval set is 51 client requests across 4 synthetic briefs (a promo video, a l
 | Keyword overlap | 43% | 44% | 38% | 1 | 0 | 0% |
 | Scope Keeper prompt + model | to be run | | | | | |
 
-"Free work leaked" counts extras labelled in scope. "Quotes grounded" is the share of in or out labels whose quote passes the code check; a label without a grounded quote is rejected by the app, so neither baseline could save a single label. The model row is filled by `ANTHROPIC_API_KEY=... npm run eval -- --llm`, which costs a small amount per run.
+"Free work leaked" counts extras labelled in scope. "Quotes grounded" is the share of in or out labels whose quote passes the code check; a label without a grounded quote is rejected by the app, so neither baseline could save a single label. The model row is filled at no cost by serving an open model on a free GPU (for example a Kaggle notebook running vLLM) and running `OPENAI_BASE_URL=http://localhost:8000/v1 npm run eval -- --llm --openai --model <model>`. Any OpenAI-compatible endpoint works; `ANTHROPIC_API_KEY=... npm run eval -- --llm` is also supported.
 
 ## Limits
 
