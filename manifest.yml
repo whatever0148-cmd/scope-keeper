@@ -136,4 +136,4 @@ app:
   description: Scope Keeper stops creative teams doing free work. A Rovo agent splits client feedback into fixes and extras, quotes the signed brief for each, counts revision rounds, drafts priced change orders, and a workflow validator blocks delivery until every extra is priced or dropped.
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/ac4c411b-7a9d-456c-aedd-34836118ae6d

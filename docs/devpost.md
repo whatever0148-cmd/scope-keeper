@@ -36,6 +36,6 @@ Verification beats a clever prompt. Making the agent quote its source, then chec
 - A per-client report of money caught over time.
 
 ## Try it
-Install link: [from the Forge distribution page]. App ID: [from `forge register`]. Setup and test steps: docs/judge-setup.md in the repo.
+Install link: [from the Forge distribution page]. App ID: ac4c411b-7a9d-456c-aedd-34836118ae6d. Setup and test steps: docs/judge-setup.md in the repo.
 
 **AI tools used:** Claude (Anthropic) for research, code and writing, with Ahmed reviewing and deciding.
