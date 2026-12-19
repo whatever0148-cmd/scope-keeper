@@ -8,7 +8,12 @@ const App = () => {
   const { handleSubmit, register, getFieldId } = useForm();
   useEffect(() => { invoke('getContract').then(setC); }, []);
   if (!c) return <Text>Loading…</Text>;
-  const onSubmit = async (data) => { setC(await invoke('saveContract', data)); setSaved(true); };
+  // UI Kit leaves untouched fields out of the form data, so keep the stored value for any field the user didn't edit.
+  const onSubmit = async (data) => {
+    const edited = Object.fromEntries(Object.entries(data || {}).filter(([, v]) => v !== undefined));
+    setC(await invoke('saveContract', { ...c, ...edited }));
+    setSaved(true);
+  };
   return (
     <Stack space="space.200">
       <Heading size="medium">Scope Keeper: the agreed brief</Heading>
