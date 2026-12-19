@@ -28,6 +28,7 @@ function Request({ r, act, currency }) {
         </Inline>
         <Text>{r.text}</Text>
         {r.briefQuote ? <Text size="small">Brief: "{r.briefQuote}"</Text> : null}
+        {r.decidedWithClient ? <Text size="small">Decided after asking the client.</Text> : null}
         {r.changeOrderKey ? <Text size="small">Change order: {r.changeOrderKey}</Text> : null}
         <Inline space="space.100">
           {r.status === 'open' && <Button spacing="compact" onClick={() => act('setRequestStatus', { requestId: r.id, status: 'fixed' })}>Mark fixed</Button>}

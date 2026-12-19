@@ -101,7 +101,7 @@ resolver.define('resolveUnclear', async ({ payload, context }) => {
   const r = rec.requests.find(x => x.id === payload.requestId);
   if (!r || r.label !== 'unclear') throw new Error('Not an unclear request');
   const label = payload.asExtra ? 'out_of_scope' : 'in_scope';
-  await saveRecord(issueKey, setStatus(rec, r.id, payload.asExtra ? STATUS.NEEDS_CO : STATUS.OPEN, { label, briefQuote: '(resolved by the team after asking the client)' }));
+  await saveRecord(issueKey, setStatus(rec, r.id, payload.asExtra ? STATUS.NEEDS_CO : STATUS.OPEN, { label, briefQuote: '', decidedWithClient: true }));
   return status(issueKey);
 });
 resolver.define('draftChangeOrder', async ({ payload, context }) => {

@@ -35,7 +35,7 @@ export async function createChangeOrder({ projectKey, parentKey, request, price,
         summary: `Change order: ${request.text}`.slice(0, 250),
         description: adf([
           `Requested in round ${request.round} on ${parentKey}: "${request.text}"`,
-          `Why it is extra: the brief says "${request.briefQuote}".`,
+          request.briefQuote ? `Why it is extra: the brief says "${request.briefQuote}".` : 'Why it is extra: the client confirmed it is new work.',
           priceLine,
           'Created by Scope Keeper. Send to the client for approval before starting work.'
         ]),
