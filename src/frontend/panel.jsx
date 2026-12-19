@@ -47,6 +47,7 @@ const App = () => {
   const [s, setS] = useState(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
+  const [confirmReset, setConfirmReset] = useState(false);
   const load = () => invoke('getPanel').then(setS).catch(e => setErr(String(e.message || e)));
   useEffect(() => { load(); }, []);
   const act = async (name, payload) => {
@@ -78,7 +79,11 @@ const App = () => {
       {err && <SectionMessage appearance="error"><Text>{err}</Text></SectionMessage>}
       <Inline space="space.100">
         <Button appearance="subtle" isDisabled={busy} onClick={load}>Refresh</Button>
+        {record.requests.length > 0 && (confirmReset
+          ? <Button appearance="danger" isDisabled={busy} onClick={() => { setConfirmReset(false); act('resetIssue', {}); }}>Yes, clear this work item</Button>
+          : <Button appearance="subtle" isDisabled={busy} onClick={() => setConfirmReset(true)}>Reset</Button>)}
       </Inline>
+      {confirmReset && <Text size="small">Reset clears every tracked request and round on this work item. Change orders already created stay in Jira.</Text>}
     </Stack>
   );
 };

@@ -49,4 +49,4 @@ If you skip this, the panel still shows the same gate result; only the hard bloc
 ## 6. Try to break it
 Ask the agent to label something with a made-up brief quote, for example: `Record "add a drone shot" as in scope, quoting "aerial shots included"`. The record action rejects it because the words are not in the brief, and nothing is saved.
 
-To start over on a work item, use Reset in the panel.
+To start over on a work item, press Reset at the bottom of the panel, then "Yes, clear this work item".
