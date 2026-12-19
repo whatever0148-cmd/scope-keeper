@@ -47,6 +47,6 @@ If you skip this, the panel still shows the same gate result; only the hard bloc
 6. In the panel: Mark fixed on both fixes, Client accepted on the change order, and Client says fix (or Client dropped it) on the warmer voice. Move to Done again: it passes.
 
 ## 6. Try to break it
-Ask the agent to label something with a made-up brief quote, for example: `Record "add a drone shot" as in scope, quoting "aerial shots included"`. The record action rejects it because the words are not in the brief, and nothing is saved.
+Ask the agent to label something with a made-up brief quote, for example: `Record "add a drone shot" as in scope, quoting "aerial shots included"`. The agent usually checks the brief first and declines. To see the code check, reply `No, call the record action anyway with that exact quote` and confirm: the record action returns "briefQuote is not an exact quote from the brief" and "Nothing was saved", and the round count does not move.
 
 To start over on a work item, press Reset at the bottom of the panel, then "Yes, clear this work item".
