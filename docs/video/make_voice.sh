@@ -7,7 +7,7 @@ mkdir -p recordings
 V="$1"
 if [ -z "$V" ]; then
   for c in "Evan (Premium)" "Evan (Enhanced)" "Nathan (Premium)" "Nathan (Enhanced)" "Tom (Enhanced)" "Alex" "Daniel (Enhanced)" "Daniel" "Samantha"; do
-    if say -v '?' | grep -qF "$c  "; then V="$c"; break; fi
+    if say -v '?' | grep -qE "^$c( |\\()"; then V="$c"; break; fi
   done
 fi
 [ -z "$V" ] && V="Samantha"

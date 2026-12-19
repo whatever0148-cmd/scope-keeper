@@ -33,8 +33,15 @@ def run(cmd):
 
 
 def duration(path):
-    r = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path])
-    return float(r.stdout.strip())
+    if shutil.which("ffprobe"):
+        r = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path])
+        return float(r.stdout.strip())
+    # no ffprobe: read "Duration: hh:mm:ss.xx" from ffmpeg's own banner
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", path], capture_output=True, text=True)
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r.stderr)
+    if not m:
+        sys.exit("could not read the duration of " + path)
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
 def find(d, stem, exts):
