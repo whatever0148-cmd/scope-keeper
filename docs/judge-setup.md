@@ -25,12 +25,13 @@ Project settings > Apps > Scope Keeper. Paste these values and press Save.
   ```
 - Currency: `USD`
 
-## 4. Attach the delivery gate (Jira admin, 3 steps)
-1. Project settings > Workflows > edit the workflow used by the work item.
-2. Select the transition into your final status (Done or Delivered) > Add rule > choose **Scope Keeper delivery gate** from the validators.
-3. Save and publish the workflow.
+## 4. Attach the delivery gate (Jira admin, 4 steps)
+1. Project settings > Workflows > **Edit workflow** on the workflow the work item uses.
+2. In the diagram, click the transition into your final status (Done or Delivered).
+3. In the side panel, next to **Validate details**, press **+**, pick **Scope Keeper delivery gate**, then **Add**. It needs no configuration.
+4. Press **Update workflow**.
 
-If you skip this, the panel still shows the same gate result; only the hard block on the transition is missing.
+If you skip this, the panel still shows the same gate result; only the hard block on the transition is missing. When the gate blocks a move, Jira shows "Transition failed" with the reasons.
 
 ## 5. Run the scenario
 1. Add this comment to the work item, as if from the client:
