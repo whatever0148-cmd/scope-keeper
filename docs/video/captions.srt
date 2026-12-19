@@ -1,0 +1,248 @@
+1
+00:00:00,100 --> 00:00:03,773
+Jira just refused to let me deliver this video.
+
+2
+00:00:03,773 --> 00:00:07,039
+That's exactly what I built it to do.
+
+3
+00:00:07,539 --> 00:00:11,212
+I'm Ahmed, and this is Scope Keeper, a Rovo
+
+4
+00:00:11,212 --> 00:00:14,886
+agent on Forge that checks client feedback against the
+
+5
+00:00:14,886 --> 00:00:16,927
+signed brief, right inside Jira.
+
+6
+00:00:17,727 --> 00:00:20,992
+Client feedback hides new work inside real fixes.
+
+7
+00:00:20,992 --> 00:00:24,665
+One friendly comment asks for a colour fix, a
+
+8
+00:00:24,665 --> 00:00:28,339
+typo fix, a vertical version and a warmer voice.
+
+9
+00:00:28,339 --> 00:00:32,012
+PMI's 2018 survey found fifty-two percent of projects had
+
+10
+00:00:32,012 --> 00:00:35,686
+scope creep. Nobody checks each line against the brief,
+
+11
+00:00:35,686 --> 00:00:38,543
+so the extras get done for free.
+
+12
+00:00:39,043 --> 00:00:40,267
+Let's see it.
+
+13
+00:00:40,767 --> 00:00:44,441
+The signed brief, the two included rounds and our
+
+14
+00:00:44,441 --> 00:00:47,298
+price list live in the project settings.
+
+15
+00:00:47,798 --> 00:00:51,471
+On the work item, I ask Scope Keeper to
+
+16
+00:00:51,471 --> 00:00:53,512
+check the client's latest comment.
+
+17
+00:00:53,512 --> 00:00:57,186
+Rovo asks me to confirm the actions it will
+
+18
+00:00:57,186 --> 00:00:57,594
+run.
+
+19
+00:00:58,094 --> 00:01:01,767
+It splits the comment into four separate requests and
+
+20
+00:01:01,767 --> 00:01:04,216
+labels each one against the brief.
+
+21
+00:01:04,216 --> 00:01:07,890
+The colour grade and the typo are in scope,
+
+22
+00:01:07,890 --> 00:01:11,563
+and it quotes the brief word for word: revisions
+
+23
+00:01:11,563 --> 00:01:13,604
+cover colour, and text corrections.
+
+24
+00:01:14,104 --> 00:01:17,778
+The vertical version is out of scope, because the
+
+25
+00:01:17,778 --> 00:01:21,043
+brief says other aspect ratios are not included.
+
+26
+00:01:21,043 --> 00:01:24,716
+The price, thirty-five dollars, comes from our own price
+
+27
+00:01:24,716 --> 00:01:28,390
+list. The warmer voice is unclear, so it says
+
+28
+00:01:28,390 --> 00:01:30,839
+ask the client instead of guessing.
+
+29
+00:01:30,839 --> 00:01:32,880
+That's round one of two.
+
+30
+00:01:33,380 --> 00:01:36,645
+Scope Keeper never bills anyone on its own.
+
+31
+00:01:36,645 --> 00:01:40,318
+It drafts a change order only after I say
+
+32
+00:01:40,318 --> 00:01:40,727
+yes.
+
+33
+00:01:41,227 --> 00:01:44,900
+Now there's a linked work item with the brief
+
+34
+00:01:44,900 --> 00:01:48,573
+quote and the price, ready for the client to
+
+35
+00:01:48,573 --> 00:01:52,247
+approve. The extra is a priced job, not a
+
+36
+00:01:52,247 --> 00:01:52,655
+favour.
+
+37
+00:01:53,155 --> 00:01:54,788
+Can I trick it?
+
+38
+00:01:54,788 --> 00:01:58,461
+I tell it to record a drone shot as
+
+39
+00:01:58,461 --> 00:02:00,910
+in scope, quoting aerial shots included.
+
+40
+00:02:00,910 --> 00:02:03,767
+Those words are not in the brief.
+
+41
+00:02:04,267 --> 00:02:07,533
+The record action checks every quote in code.
+
+42
+00:02:07,533 --> 00:02:10,798
+It rejects this one, and nothing is saved.
+
+43
+00:02:10,798 --> 00:02:12,839
+The model does the reading.
+
+44
+00:02:12,839 --> 00:02:14,471
+Code checks the facts.
+
+45
+00:02:14,471 --> 00:02:18,145
+Prices, round counts and the delivery gate never come
+
+46
+00:02:18,145 --> 00:02:19,369
+from the model.
+
+47
+00:02:19,869 --> 00:02:21,910
+The panel tracks every request.
+
+48
+00:02:21,910 --> 00:02:25,584
+I mark the two fixes done, the client accepts
+
+49
+00:02:25,584 --> 00:02:28,849
+the change order, and answers the voice question.
+
+50
+00:02:29,349 --> 00:02:32,206
+Now the workflow validator lets delivery through.
+
+51
+00:02:32,206 --> 00:02:35,880
+Thirty-five dollars of work that would have been free
+
+52
+00:02:35,880 --> 00:02:38,329
+is now on a change order.
+
+53
+00:02:38,829 --> 00:02:42,502
+It's built entirely on Forge: a Rovo agent with
+
+54
+00:02:42,502 --> 00:02:46,176
+five actions, a work item panel, a project settings
+
+55
+00:02:46,176 --> 00:02:49,033
+page, Forge storage and a workflow validator.
+
+56
+00:02:49,033 --> 00:02:52,706
+It needs only Jira read and write and app
+
+57
+00:02:52,706 --> 00:02:55,563
+storage, and makes no calls outside Atlassian.
+
+58
+00:02:56,363 --> 00:03:00,037
+Today the brief is pasted in by hand, and
+
+59
+00:03:00,037 --> 00:03:01,669
+it works in English.
+
+60
+00:03:01,669 --> 00:03:05,343
+Next, I'll import the brief from Confluence and send
+
+61
+00:03:05,343 --> 00:03:07,792
+change orders straight to the client.
+
+62
+00:03:08,592 --> 00:03:11,041
+Scope Keeper. Stop doing free work.
+

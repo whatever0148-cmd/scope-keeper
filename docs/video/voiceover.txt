@@ -1,0 +1,33 @@
+1. Jira just refused to let me deliver this video. That's exactly what I built it to do.
+
+2. I'm Ahmed, and this is Scope Keeper, a Rovo agent on Forge that checks client feedback against the signed brief, right inside Jira.
+
+3. Client feedback hides new work inside real fixes. One friendly comment asks for a colour fix, a typo fix, a vertical version and a warmer voice. PMI's 2018 survey found fifty-two percent of projects had scope creep. Nobody checks each line against the brief, so the extras get done for free.
+
+4. Let's see it.
+
+5. The signed brief, the two included rounds and our price list live in the project settings.
+
+6. On the work item, I ask Scope Keeper to check the client's latest comment. Rovo asks me to confirm the actions it will run.
+
+7. It splits the comment into four separate requests and labels each one against the brief. The colour grade and the typo are in scope, and it quotes the brief word for word: revisions cover colour, and text corrections.
+
+8. The vertical version is out of scope, because the brief says other aspect ratios are not included. The price, thirty-five dollars, comes from our own price list. The warmer voice is unclear, so it says ask the client instead of guessing. That's round one of two.
+
+9. Scope Keeper never bills anyone on its own. It drafts a change order only after I say yes.
+
+10. Now there's a linked work item with the brief quote and the price, ready for the client to approve. The extra is a priced job, not a favour.
+
+11. Can I trick it? I tell it to record a drone shot as in scope, quoting aerial shots included. Those words are not in the brief.
+
+12. The record action checks every quote in code. It rejects this one, and nothing is saved. The model does the reading. Code checks the facts. Prices, round counts and the delivery gate never come from the model.
+
+13. The panel tracks every request. The client says the warmer voice is a fix, so I mark all three fixes done, and the client accepts the change order.
+
+14. Now the workflow validator lets delivery through. Thirty-five dollars of work that would have been free is now on a change order.
+
+15. It's built entirely on Forge: a Rovo agent with five actions, a work item panel, a project settings page, Forge storage and a workflow validator. It needs only Jira read and write and app storage, and makes no calls outside Atlassian.
+
+16. Today the brief is pasted in by hand, and it works in English. Next, I'll import the brief from Confluence and send change orders straight to the client.
+
+17. Scope Keeper. Stop doing free work.
