@@ -1,6 +1,6 @@
 1. Jira just refused to let me deliver this video. That's exactly what I built it to do.
 
-2. I'm Ahmed, and this is Scope Keeper, a Rovo agent on Forge that checks client feedback against the signed brief, right inside Jira.
+2. This is Scope Keeper, built by Ahmed. It's a Rovo agent on Forge that checks client feedback against the signed brief, right inside Jira.
 
 3. Client feedback hides new work inside real fixes. One friendly comment asks for a colour fix, a typo fix, a vertical version and a warmer voice. PMI's 2018 survey found fifty-two percent of projects had scope creep. Nobody checks each line against the brief, so the extras get done for free.
 

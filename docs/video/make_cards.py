@@ -121,6 +121,38 @@ def end_card():
     img.save(os.path.join(OUT, "end.png"))
 
 
+def settings_card():
+    """The brief, rounds and price list exactly as saved in Space settings > Apps > Scope Keeper."""
+    img, d = canvas()
+    d.text((120, 70), "Space settings  >  Apps  >  Scope Keeper", font=font("Medium", 34), fill=MUTED)
+    d.text((120, 125), "The signed brief", font=font("Bold", 60), fill=INK)
+    d.rounded_rectangle([120, 230, 1180, 700], radius=18, fill=PANEL)
+    brief = ("Deliverable: one 30 second promo video in 16:9 for the Lumo desk lamp launch. Includes script, "
+             "AI-generated visuals, licensed stock music in an upbeat electronic style, on-screen text in English "
+             "and one English voiceover. Two revision rounds are included. Revisions cover colour, timing, text "
+             "corrections and swapping music within the agreed style. Not included: other aspect ratios, cutdowns, "
+             "extra languages, additional scenes beyond the approved storyboard, or raw project files.")
+    y = 260
+    for line in textwrap.wrap(brief, 58):
+        d.text((150, y), line, font=font("Regular", 31), fill=INK)
+        y += 46
+    x2 = 1240
+    d.rounded_rectangle([x2, 230, 1800, 400], radius=18, fill=PANEL)
+    d.text((x2 + 30, 250), "Revision rounds included", font=font("Medium", 30), fill=MUTED)
+    d.text((x2 + 30, 300), "2", font=font("Bold", 64), fill=ACCENT)
+    d.rounded_rectangle([x2, 430, 1800, 980], radius=18, fill=PANEL)
+    d.text((x2 + 30, 450), "Price list (USD)", font=font("Medium", 30), fill=MUTED)
+    prices = [("extra revision round", 40), ("15 second cutdown", 30), ("vertical 9:16 version", 35),
+              ("extra language voiceover", 60), ("additional scene", 45)]
+    for i, (k, v) in enumerate(prices):
+        yy = 520 + i * 84
+        d.text((x2 + 30, yy), k, font=font("Regular", 32), fill=INK)
+        t = f"${v}"
+        d.text((1770 - d.textlength(t, font=font("SemiBold", 32)), yy), t, font=font("SemiBold", 32),
+               fill=ACCENT if v == 35 else INK)
+    img.save(os.path.join(OUT, "settings.png"))
+
+
 def slates():
     shots = json.load(open(os.path.join(HERE, "shots.json")))
     for s in shots:
@@ -138,5 +170,5 @@ def slates():
 
 
 if __name__ == "__main__":
-    title_card(); stat_overlay(); architecture_card(); next_card(); end_card(); slates()
+    title_card(); stat_overlay(); architecture_card(); next_card(); end_card(); settings_card(); slates()
     print("cards written to", OUT)
