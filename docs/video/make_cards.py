@@ -153,6 +153,38 @@ def settings_card():
     img.save(os.path.join(OUT, "settings.png"))
 
 
+def comment_card():
+    """The client's comment on the work item, word for word, with its four asks marked."""
+    img, d = canvas()
+    d.text((140, 270), "Client comment on '30s launch promo video'", font=font("Medium", 34), fill=MUTED)
+    parts = [("Looks great! Three things: ", None), ("the lamp looks too yellow, can you cool down the colour grade?", GREEN),
+             (" Also ", None), ("please fix the typo in the tagline, it says \"brigther\".", GREEN),
+             (" And ", None), ("we need a vertical version for social.", RED),
+             (" Oh, and ", None), ("could the voice sound a bit warmer?", ACCENT)]
+    f = font("Regular", 46)
+    x0, x, y, maxx, lh = 140, 140, 380, 1780, 72
+    d.rounded_rectangle([110, 350, 1810, 700], radius=22, fill=PANEL)
+    for text, col in parts:
+        for w in text.split(" "):
+            if not w:
+                continue
+            ww = d.textlength(w + " ", font=f)
+            if x + ww > maxx:
+                x, y = x0, y + lh
+            if col:
+                d.rectangle([x - 4, y + 54, x + ww - 10, y + 60], fill=col)
+            d.text((x, y), w, font=f, fill=INK)
+            x += ww
+    keys = [("Colour fix", GREEN), ("Typo fix", GREEN), ("Vertical version", RED), ("Warmer voice", ACCENT)]
+    xx = 140
+    for k, c in keys:
+        tw = d.textlength(k, font=font("SemiBold", 36))
+        d.rounded_rectangle([xx, 740, xx + tw + 48, 810], radius=35, outline=c, width=4)
+        d.text((xx + 24, 753), k, font=font("SemiBold", 36), fill=c)
+        xx += tw + 90
+    img.save(os.path.join(OUT, "comment.png"))
+
+
 def slates():
     shots = json.load(open(os.path.join(HERE, "shots.json")))
     for s in shots:
@@ -170,5 +202,5 @@ def slates():
 
 
 if __name__ == "__main__":
-    title_card(); stat_overlay(); architecture_card(); next_card(); end_card(); settings_card(); slates()
+    title_card(); stat_overlay(); architecture_card(); next_card(); end_card(); settings_card(); comment_card(); slates()
     print("cards written to", OUT)

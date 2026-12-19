@@ -16,8 +16,8 @@
   {
     "shot": 3,
     "line": "Client feedback hides new work inside real fixes. One friendly comment asks for a colour fix, a typo fix, a vertical version and a warmer voice. PMI's 2018 survey found fifty-two percent of projects had scope creep. Nobody checks each line against the brief, so the extras get done for free.",
-    "source": "clip",
-    "screen": "The client's comment on the work item. Highlight or zoom each of the 4 asks in turn: cooler colour grade, typo 'brigther', vertical version for social, warmer voice.",
+    "source": "card:comment.png",
+    "screen": "Comment card (generated, word for word from the work item): the client's comment with the 4 asks marked: colour fix, typo fix, vertical version, warmer voice.",
     "edit": "Overlay card stat.png during the PMI sentence."
   },
   {
