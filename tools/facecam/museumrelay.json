@@ -1,0 +1,11 @@
+{
+ "lines": [
+  "Both museums have openings. That doesn't mean you can make the second door on time. This is Museum Relay. I'm Ahmed, and I built it for the Open Agentic Web Challenge.",
+  "It checks both orders, every timed entry and the one-way shuttle, and shows every rule a route passes, with the times.",
+  "I ask about my own plan. A second agent checks it rule by rule. It fails the buffer: I'd arrive 18 minutes before entry, not 25. Every time it quotes comes from the site's own functions, not the model.",
+  "When no day works, it says so, and shows what came closest.",
+  "It's an open agentic website: a published two-agent network that runs in your browser, and other agent sites can call its checks through the action bridge.",
+  "The museums and timetables are made up for the demo, and it doesn't book anything.",
+  "Museum Relay. Plan the day you can actually do."
+ ]
+}

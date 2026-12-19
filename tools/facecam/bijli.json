@@ -1,0 +1,11 @@
+{
+ "lines": [
+  "One extra unit took this electricity bill from 2,955 to 7,353 rupees. I'm Ahmed, an AI student in Lahore, and this is Bijli Desk.",
+  "A two kilowatt home that's protected pays 2,955 rupees for 200 units, before taxes. At 201 it loses protected status. That's NEPRA's notified tariff, coded and tested.",
+  "The planner says at this pace you end the month at 217. Use one and a half fewer units a day and you save about 4,900 rupees.",
+  "Now the agent. I ask in Roman Urdu. The front agent hands the plan to a planner agent, which calls the tools. Every number comes from code, not the model.",
+  "It knows its limits. It won't guess taxes or future fuel charges.",
+  "It's a two-agent network running in the browser, and the bridge shares its tariff tools with any agent site on the open agentic web.",
+  "Bijli Desk. Code for facts, AI for words."
+ ]
+}
