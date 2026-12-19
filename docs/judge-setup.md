@@ -36,7 +36,7 @@ If you skip this, the panel still shows the same gate result; only the hard bloc
 ## 5. Run the scenario
 1. Add this comment to the work item, as if from the client:
    > Looks great! Three things: the lamp looks too yellow, can you cool down the colour grade? Also please fix the typo in the tagline, it says "brigther". And we need a vertical version for social. Oh, and could the voice sound a bit warmer?
-2. On the work item, open Rovo (Ask Rovo, or Agents on the work item), pick the **Scope Keeper** agent and send: `Check the client's latest comment against the brief`. When Rovo asks to confirm the actions it will run, press **Confirm selected**.
+2. On the work item, open Rovo (Ask Rovo, or Agents on the work item), pick the **Scope Keeper** agent and send: `Check the client's latest comment against the brief`. When Rovo asks to confirm the actions it will run, press **Confirm selected**. If Rovo shows the review box a second time, press **Confirm selected** again; Scope Keeper saves a round only once, when every item passes. Press **Refresh** in the panel to see the result.
 3. Expected: 4 requests in round 1 of 2.
    - Colour grade: in scope, quote "Revisions cover colour".
    - Typo: in scope, with a quote that includes "text corrections".
